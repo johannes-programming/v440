@@ -1,8 +1,11 @@
 .ONESHELL:
-.PHONY: all add amend beautiful beautiful-other beautiful-py beautiful-toml black build canonicalize clean commit commit-version dist echo isort jacobus jacobus-other jacobus-py jacobus-toml logs make-v440 py311 py312 py313 py314 py315 pypi pyproject-fmt rebase reset ruff test toml-sorted upload version
+.NOTPARALLEL:
+.PHONY: all add amend beautiful beautiful-other beautiful-py beautiful-toml black build canonicalize clean commit commit-version dist echo isort jacobus jacobus-other jacobus-py jacobus-toml logs make-v440 py311 py312 py313 py314 py315 pypi pyproject-fmt rebase reset ruff ruff-unsafe test test-version toml-sorted upload version
 SHELL := /bin/zsh
+.SHELLFLAGS := -ec
 
-all: beautiful commit-version
+all: beautiful
+	$(MAKE) commit-version;
 
 add:
 	git add -A;
@@ -26,10 +29,10 @@ black: make-v440
 
 build: beautiful make-v440
 	conda run -n make-v440 pip install 'build<2,>=1.3' >/dev/null;
-	conda run -n make-v440 python -m build;
+	conda run -n make-v440 python -m build >/dev/null;
 
 canonicalize: make-v440
-	conda run -n make-v440 pip install -e make/canonicalize;
+	conda run -n make-v440 pip install -e make/canonicalize >/dev/null;
 	conda run -n make-v440 python -m canonicalize -- .;
 
 clean:
@@ -40,8 +43,8 @@ commit: add
 	git commit --allow-empty $(PARAMS);
 
 commit-version: add make-v440
-	conda run -n make-v440 pip install 'v440<2,>=1.1' >/dev/null;
-	git commit --allow-empty "$$(conda run -n make-v440 python -m toml_get @make/v440.txt)";
+	conda run -n make-v440 pip install 'toml-get<2,>=1.1' >/dev/null;
+	git commit --allow-empty "$$(conda run -n make-v440 python -m toml_get @make/toml-get.txt)";
 
 dist: clean build
 
@@ -90,12 +93,13 @@ py314:
 py315:
 	conda run -n base python make/env.py --python=3.15 -- py315;
 
-pypi: dist upload
+pypi: dist
+	$(MAKE) upload;
 
 pyproject-fmt: make-v440
 	conda run -n make-v440 pip install "pyproject-fmt<3,>=2.30";
 	conda run -n make-v440 pyproject-fmt pyproject.toml >/dev/null 2>/dev/null || conda run -n make-v440 pyproject-fmt --check pyproject.toml;
-	conda run -n make-v440 pyproject-fmt make/canonicalize/pyproject.toml >/dev/null 2>/dev/null || conda run -n make-v440 pyproject-fmt --check pyproject.toml;
+	conda run -n make-v440 pyproject-fmt make/canonicalize/pyproject.toml >/dev/null 2>/dev/null || conda run -n make-v440 pyproject-fmt --check make/canonicalize/pyproject.toml;
 
 rebase:
 	git rebase --empty=drop --interactive $(PARAMS);
@@ -108,20 +112,26 @@ ruff: make-v440 logs
 	conda run -n make-v440 ruff check --fix . >logs/ruff-fix-out.txt 2>logs/ruff-fix-err.txt;
 	conda run -n make-v440 ruff format . >logs/ruff-format-out.txt 2>logs/ruff-format-err.txt;
 
-test: dist make-v440 logs
+ruff-unsafe: make-v440
+	conda run -n make-v440 ruff check --fix --unsafe-fixes .;
+
+test: IGNORE_FAILURE := || true
+test-version: IGNORE_FAILURE :=
+
+test test-version: dist make-v440 logs
 	conda run -n make-v440 pip install "style-checker<0.3,>=0.2.40";
-	conda run -n make-v440 python -m style_checker -- "**/*.py" > logs/style-out.txt 2> logs/style-err.txt || true;
+	conda run -n make-v440 python -m style_checker -- "**/*.py" > logs/style-out.txt 2> logs/style-err.txt $(IGNORE_FAILURE);
 	conda run -n base python make/env.py --python=3.11 --recreate -- mypy-v440 >/dev/null;
 	conda run -n mypy-v440 pip install dist/*.tar.gz >/dev/null;
-	conda run -n mypy-v440 python run_introspection.py > logs/introspection-out.txt 2> logs/introspection-err.txt || true;
+	conda run -n mypy-v440 python run_introspection.py > logs/introspection-out.txt 2> logs/introspection-err.txt $(IGNORE_FAILURE);
 	conda run -n mypy-v440 pip install "mypy<3,>=2.4" >/dev/null;
-	conda run -n mypy-v440 python -m mypy --strict -p v440 > logs/mypy-pkg-out.txt 2> logs/mypy-pkg-err.txt || true;
-	conda run -n mypy-v440 python -m mypy --exclude build --exclude dist --exclude make --strict . > logs/mypy-dir-out.txt 2> logs/mypy-dir-err.txt || true;
+	conda run -n mypy-v440 python -m mypy --strict -p v440 > logs/mypy-pkg-out.txt 2> logs/mypy-pkg-err.txt $(IGNORE_FAILURE);
+	conda run -n mypy-v440 python -m mypy --exclude build --exclude dist --exclude make --strict . > logs/mypy-dir-out.txt 2> logs/mypy-dir-err.txt $(IGNORE_FAILURE);
 	conda run -n make-v440 pip install "mypy<3,>=2.4" >/dev/null;
-	conda run -n make-v440 python -m mypy --strict -- make > logs/mypy-make-out.txt 2> logs/mypy-make-err.txt || true;
+	conda run -n make-v440 python -m mypy --strict -- make > logs/mypy-make-out.txt 2> logs/mypy-make-err.txt $(IGNORE_FAILURE);
 	conda run -n base python make/env.py --python=3.11 --recreate tests-v440 >/dev/null;
 	conda run -n tests-v440 pip install dist/*.tar.gz >/dev/null;
-	conda run -n tests-v440 python run_tests.py > logs/tests-out.txt 2> logs/tests-err.txt || true;
+	conda run -n tests-v440 python run_tests.py > logs/tests-out.txt 2> logs/tests-err.txt $(IGNORE_FAILURE);
 
 toml-sorted: make-v440
 	conda run -n make-v440 pip install 'toml-sorted<3,>=2.2' >/dev/null;
@@ -134,4 +144,7 @@ upload: make-v440
 	conda run -n make-v440 pip install 'twine<7,>=5.2' >/dev/null;
 	conda run -n make-v440 twine upload 'dist/*';
 
-version: all pypi
+version:
+	$(MAKE) test-version;
+	$(MAKE) commit-version;
+	$(MAKE) upload;
