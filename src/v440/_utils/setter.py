@@ -21,23 +21,29 @@ def setter(function: Function, /) -> Function:
     @wraps(function)
     def decorated(self: Any, value: object, /) -> None:
         """Apply a property update while restoring the previous value if validation fails."""
-        backup: str
-        msg: str
-        backup = str(self)
-        try:
-            function(self, value)
-        except VersionError:
-            self.string = backup
-            raise
-        except Exception:
-            self._string_fset(backup.lower())
-            msg = Cfg.cfg.data["errors"]["setter"]
-            msg = msg.format(
-                Self=type(self).__name__,
-                Value=type(value).__name__,
-                func=function.__name__,
-                value=value,
-            )
-            raise PEP440Error(msg) from None
+        setter_inside(self, value, function)
 
     return cast(Function, decorated)
+
+
+def setter_inside(
+    self: Any, value: object, function: abc.Callable[..., None], /
+) -> None:
+    backup: str
+    msg: str
+    backup = str(self)
+    try:
+        function(self, value)
+    except VersionError:
+        self.string = backup
+        raise
+    except Exception:
+        self._string_fset(backup.lower())
+        msg = Cfg.cfg.data["errors"]["setter"]
+        msg = msg.format(
+            Self=type(self).__name__,
+            Value=type(value).__name__,
+            func=function.__name__,
+            value=value,
+        )
+        raise PEP440Error(msg) from None

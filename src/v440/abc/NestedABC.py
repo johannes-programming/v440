@@ -22,7 +22,7 @@ class NestedABC(cmp3.CmpABC, CoreABC):
         """Do bool(self)."""
         return any(map(bool, self._todict().values()))
 
-    def __cmp__(self: Self, other: Any, /) -> None | float | int:
+    def __cmp__(self: Self, other: Any, /) -> float | int | None:
         """Compare compatible nested objects through their normalized comparison keys."""
         if type(self) is not type(other):
             return None
