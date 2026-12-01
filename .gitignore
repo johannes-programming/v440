@@ -130,5 +130,5 @@ PKG-INFO
 **/.DS_store
 **/.localized
 
-# out
-out/
+# logs
+logs/
