@@ -5,10 +5,11 @@ from __future__ import annotations
 __all__: list[str] = ["VersionRestrictor"]
 
 from dataclasses import dataclass
-from typing import Self
+from typing import TYPE_CHECKING, Self
 
-from v440._deformatting.LocalRestrictor import LocalRestrictor
-from v440._deformatting.PublicRestrictor import PublicRestrictor
+if TYPE_CHECKING:
+    from v440._deformatting.LocalRestrictor import LocalRestrictor
+    from v440._deformatting.PublicRestrictor import PublicRestrictor
 
 
 @dataclass(frozen=True, kw_only=True)

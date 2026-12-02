@@ -6,9 +6,10 @@ requires = [
 
 [project]
 name = "v440"
-version = "2.0.58"
+version = "2.0.59"
 description = "This project provides mutable version objects in accordance with PEP440."
-readme = "README.rst"
+readme.content-type = "text/x-rst"
+readme.file = "README.rst"
 keywords = []
 license = "MIT"
 license-files = [
@@ -47,6 +48,8 @@ urls.Website = "https://v440.johannes-programming.online/"
 
 [tool.ruff]
 line-length = 79
+indent-width = 4
+format.indent-style = "space"
 lint.select = [
     "ANN001",
     "ANN002",
@@ -57,6 +60,7 @@ lint.select = [
     "PLE0605",
     "RUF022",
     "RUF068",
+    "TC",
     "UP035",
 ]
 

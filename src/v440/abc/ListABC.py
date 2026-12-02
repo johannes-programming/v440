@@ -5,15 +5,17 @@ from __future__ import annotations
 __all__: list[str] = ["ListABC"]
 
 from abc import abstractmethod
-from collections import abc
 from functools import cmp_to_key
-from typing import Any, Self, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from datahold import BaseDataObject, HoldList
 
 from v440._utils.list_key import list_key
 from v440._utils.setter import setter
 from v440.abc.CoreABC import CoreABC
+
+if TYPE_CHECKING:
+    from collections import abc
 
 Item = TypeVar("Item", bound=int | str)
 
