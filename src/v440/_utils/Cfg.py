@@ -10,8 +10,10 @@ import re
 import string as string_
 import tomllib
 from importlib import resources
-from importlib.resources.abc import Traversable
-from typing import Any, Self
+from typing import TYPE_CHECKING, Any, Self
+
+if TYPE_CHECKING:
+    from importlib.resources.abc import Traversable
 
 
 class Cfg(enum.Enum):
