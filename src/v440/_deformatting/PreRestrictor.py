@@ -4,14 +4,17 @@ from __future__ import annotations
 
 __all__: list[str] = ["PreRestrictor"]
 
-from collections import abc
-from typing import Literal, NamedTuple, Self
+from typing import TYPE_CHECKING, Literal, NamedTuple, Self
 
 from iterprod import iterprod
 
-from v440._deformatting.QualABCPair import QualABCPair
 from v440._deformatting.QualABCRestrictor import QualABCRestrictor
 from v440._utils.Cfg import Cfg
+
+if TYPE_CHECKING:
+    from collections import abc
+
+    from v440._deformatting.QualABCPair import QualABCPair
 
 
 class PreRestrictor(NamedTuple):

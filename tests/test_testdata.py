@@ -20,20 +20,22 @@ import contextlib
 import enum
 import functools
 import importlib
-import io
 import operator
 import tomllib
-import types
 import unittest
 from abc import ABC, abstractmethod
-from collections import abc
 from pathlib import Path
-from typing import Any, ClassVar, Self, cast
+from typing import TYPE_CHECKING, Any, ClassVar, Self
 
 from packaging.version import InvalidVersion
 from packaging.version import Version as Version_
 
 from v440 import MiniLangError, PEP440Error, Version
+
+if TYPE_CHECKING:
+    import io
+    import types
+    from collections import abc
 
 
 class Util(enum.Enum):
@@ -454,7 +456,7 @@ class TestTypeExamples(unittest.TestCase, BaseTestType):
         obj = cls(string=example)
         bool_ = kwargs.get("bool", True)
         self.assertEqual(bool(obj), bool_)
-        repr_ = cast(str | None, kwargs.get("repr"))
+        repr_ = kwargs.get("repr")
         if repr_ is not None:
             self.assertEqual(repr(obj), repr_)
 
@@ -475,7 +477,7 @@ class TestTypeExamples(unittest.TestCase, BaseTestType):
         self.assertEqual(answer, obj.string)
         self.assertEqual(answer, format(obj))
         self.assertEqual(answer, format(obj, ""))
-        solution = cast(str | None, kwargs.get("str"))
+        solution = kwargs.get("str")
         if solution is not None:
             self.assertEqual(str(obj), solution)
 

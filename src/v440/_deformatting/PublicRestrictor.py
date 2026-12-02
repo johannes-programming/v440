@@ -6,10 +6,11 @@ __all__: list[str] = ["PublicRestrictor"]
 
 
 from dataclasses import dataclass
-from typing import Self
+from typing import TYPE_CHECKING, Self
 
-from v440._deformatting.BaseRestrictor import BaseRestrictor
-from v440._deformatting.QualRestrictor import QualRestrictor
+if TYPE_CHECKING:
+    from v440._deformatting.BaseRestrictor import BaseRestrictor
+    from v440._deformatting.QualRestrictor import QualRestrictor
 
 
 @dataclass(frozen=True, kw_only=True)
