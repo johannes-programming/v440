@@ -6,7 +6,7 @@ __all__: list[str] = ["setter"]
 
 from collections import abc
 from functools import wraps
-from typing import Any, TypeVar, cast
+from typing import Any, TypeVar
 
 from v440._utils.Cfg import Cfg
 from v440.errors.PEP440Error import PEP440Error
@@ -23,7 +23,7 @@ def setter(function: Function, /) -> Function:
         """Apply a property update while restoring the previous value if validation fails."""
         setter_inside(self, value, function)
 
-    return cast(Function, decorated)
+    return decorated  # type: ignore[return-value]
 
 
 def setter_inside(

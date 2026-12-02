@@ -5,10 +5,11 @@ from __future__ import annotations
 __all__: list[str] = ["BaseRestrictor"]
 
 from dataclasses import dataclass
-from typing import Self
+from typing import TYPE_CHECKING, Self
 
-from v440._deformatting.Mag import Mag
-from v440._deformatting.ReleaseRestrictor import ReleaseRestrictor
+if TYPE_CHECKING:
+    from v440._deformatting.Mag import Mag
+    from v440._deformatting.ReleaseRestrictor import ReleaseRestrictor
 
 
 @dataclass(frozen=True, kw_only=True)

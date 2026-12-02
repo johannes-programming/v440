@@ -4,13 +4,15 @@ from __future__ import annotations
 
 __all__: list[str] = ["QualRestrictor"]
 
-from collections import abc
 from dataclasses import dataclass
-from typing import ClassVar, NamedTuple, Self
+from typing import TYPE_CHECKING, ClassVar, NamedTuple, Self
 
 from iterprod import iterprod
 
 from v440._utils.Cfg import Cfg
+
+if TYPE_CHECKING:
+    from collections import abc
 
 
 class QualRow(NamedTuple):

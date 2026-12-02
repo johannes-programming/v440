@@ -5,7 +5,7 @@ from __future__ import annotations
 __all__: list[str] = ["NestedABC"]
 
 from abc import abstractmethod
-from typing import Any, Self, cast
+from typing import Any, Self
 
 import cmp3
 from datarepr import datarepr
@@ -26,8 +26,10 @@ class NestedABC(cmp3.CmpABC, CoreABC):
         """Compare compatible nested objects through their normalized comparison keys."""
         if type(self) is not type(other):
             return None
-        return cast(
-            float | int, cmp3.cmp(self._cmp(), other._cmp(), mode="le")
+        return cmp3.cmp(  # type: ignore[no-any-return]
+            self._cmp(),
+            other._cmp(),
+            mode="le",
         )
 
     def __repr__(self: Self, /) -> str:
