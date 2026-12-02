@@ -8,7 +8,8 @@ requires = [
 name = "canonicalize"
 version = "0.0.0+make"
 description = "..."
-readme = "README.rst"
+readme.content-type = "text/x-rst"
+readme.file = "README.rst"
 keywords = []
 license = "MIT"
 license-files = [
@@ -34,6 +35,8 @@ urls = {}
 
 [tool.ruff]
 line-length = 79
+indent-width = 4
+format.indent-style = "space"
 lint.select = [
     "ANN001",
     "ANN002",
