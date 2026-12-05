@@ -412,13 +412,16 @@ class TestTypeExamples(unittest.TestCase, BaseTestType):
         **kwargs: Any,
     ) -> None:
         """Verify declared format specifications for one valid example."""
+        answer: str
         obj: Any
+        solution: str
         spec: str
-        target: str
         obj = cls(string=example)
-        for spec, target in dict(formatted).items():
-            with self.subTest(spec=spec, target=target):
-                self.assertEqual(target, format(obj, spec))
+        for spec, solution in dict(formatted).items():
+            with self.subTest(spec=spec, solution=solution):
+                answer = format(obj, spec)
+                self.assertEqual(answer, solution)
+                self.assertEqual(obj, cls(string=answer))
 
     def go_example_valid_remake(
         self: Self,

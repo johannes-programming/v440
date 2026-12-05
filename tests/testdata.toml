@@ -12935,6 +12935,39 @@ valid = true
 
 [examples.Version."100+z99_Foo".formatted]
 
+[examples.Version.1a--1]
+str = "1a0.post1"
+valid = true
+
+[examples.Version.1a--1.formatted]
+"" = "1a0.post1"
+
+[examples.Version."1a0.post0"]
+valid = true
+
+[examples.Version."1a0.post0".formatted]
+"aB#-" = "1a--0"
+
+[examples.Version."1a0.post1"]
+str = "1a0.post1"
+valid = true
+
+[examples.Version."1a0.post1".formatted]
+"aB#-" = "1a--1"
+
+[examples.Version."1a0.post2"]
+valid = true
+
+[examples.Version."1a0.post2".formatted]
+"aB#-##" = "1a--02"
+
+[examples.Version."1b0.post1"]
+valid = true
+
+[examples.Version."1b0.post1".formatted]
+b- = "1b-.post1"
+b-- = "1b--1"
+
 [examples.Version.1b_]
 deformatted = "b_"
 str = "1b0"
@@ -12957,6 +12990,13 @@ valid = true
 [examples.Version."1r.dev2".formatted]
 r = "1r.dev2"
 "r.dev" = "1r.dev2"
+
+[examples.Version."1rc0.post1"]
+valid = true
+
+[examples.Version."1rc0.post1".formatted]
+rc- = "1rc-.post1"
+rc-- = "1rc--1"
 
 [examples.Version."2!00.00.00"]
 deformatted = "##.##.##"
@@ -13027,6 +13067,13 @@ str = "2!3.4.5a2+ubuntu1"
 valid = true
 
 [examples.Version."2!3.4.5a2+ubuntu1".formatted]
+
+[examples.Version."2!4rc0.post8"]
+valid = true
+
+[examples.Version."2!4rc0.post8".formatted]
+rc- = "2!4rc-.post8"
+rc-- = "2!4rc--8"
 
 [examples.Version."2!5.6.7b5.post10.dev1000+exp.sha12345678"]
 deformatted = ""
@@ -13147,6 +13194,31 @@ valid = true
 
 [examples.Version."2.4".formatted]
 
+[examples.Version."2a0-.post3"]
+valid = false
+
+[examples.Version."2a0-.post3".formatted]
+
+[examples.Version.2a0-3]
+deformatted = "-"
+valid = true
+
+[examples.Version.2a0-3.formatted]
+- = "2a0-3"
+"a#-" = "2a0-3"
+
+[examples.Version."2a0.post3"]
+valid = true
+
+[examples.Version."2a0.post3".formatted]
+".ALPHA-" = "2.ALPHA-.post3"
+
+[examples.Version."2b0.post4"]
+valid = true
+
+[examples.Version."2b0.post4".formatted]
+_beta- = "2_beta-.post4"
+
 [examples.Version."2r.dev3"]
 deformatted = "r"
 str = "2.post0.dev3"
@@ -13154,6 +13226,12 @@ valid = true
 
 [examples.Version."2r.dev3".formatted]
 r = "2r.dev3"
+
+[examples.Version."2rc0.post5"]
+valid = true
+
+[examples.Version."2rc0.post5".formatted]
+-preview- = "2-preview-.post5"
 
 [examples.Version."3!1.0.0a1.dev1rc1+build123"]
 legacy = "Cases with inconsistent pre-release and post-release ordering"
@@ -13216,6 +13294,18 @@ str = "3.2.1rc2.post1.dev3"
 valid = true
 
 [examples.Version."3.2.1rc2.post1.dev3".formatted]
+
+[examples.Version."3a0.post6.dev2"]
+valid = true
+
+[examples.Version."3a0.post6.dev2".formatted]
+"a-.dev#" = "3a-.post6.dev2"
+
+[examples.Version."3b0.post7+local"]
+valid = true
+
+[examples.Version."3b0.post7+local".formatted]
+b- = "3b-.post7+local"
 
 [examples.Version."4.1.0-rc.1"]
 deformatted = "..#-rc."
