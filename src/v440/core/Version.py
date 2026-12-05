@@ -23,7 +23,7 @@ class Version(NestedABC):
     _public: Public_
     _local: Local_
 
-    __slots__ = ("_public", "_local")
+    __slots__ = ("_local", "_public")
 
     def _cmp(self: Self, /) -> tuple[Public_, Local_]:
         """Return the comparison key for this value."""

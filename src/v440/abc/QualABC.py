@@ -54,10 +54,8 @@ class QualABC(NestedABC, Generic[Lit]):
             return
         literal = literal.replace("-", ".")
         literal = literal.replace("_", ".")
-        if literal.endswith("."):
-            literal = literal[:-1]
-        if literal.startswith("."):
-            literal = literal[1:]
+        literal = literal.removesuffix(".")
+        literal = literal.removeprefix(".")
         if not literal:
             raise ValueError
         self._lit = self._lit_parse(literal)

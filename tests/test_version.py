@@ -469,7 +469,7 @@ class TestVersionReleaseAdditional(unittest.TestCase):
         version: Any
         version = Version()
         version.public.base.release.data = [1, 2, 3]
-        answer = list(version.public.base.release) + [4, 5]
+        answer = [*version.public.base.release, 4, 5]
         solution = [1, 2, 3, 4, 5]
         self.assertEqual(answer, solution)
 
@@ -523,7 +523,7 @@ class TestVersionLocal(unittest.TestCase):
         version: Any
         version = Version()
         version.local.data = [1, "dev"]
-        answer = list(version.local + ["build"])
+        answer = [*version.local, "build"]
         solution = [1, "dev", "build"]
         self.assertEqual(answer, solution)
 

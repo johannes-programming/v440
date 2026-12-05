@@ -25,7 +25,7 @@ class Qual(NestedABC):
     _post: Post_
     _dev: Dev_
 
-    __slots__ = ("_pre", "_post", "_dev")
+    __slots__ = ("_dev", "_post", "_pre")
 
     def _cmp(self: Self, /) -> tuple[str, int, Post_, Dev_]:
         """Return the comparison key for this value."""
@@ -36,7 +36,7 @@ class Qual(NestedABC):
             ans = ("z", 0)
         else:
             ans = ("", 0)
-        return ans + (self.post, self.dev)
+        return (*ans, self.post, self.dev)
 
     def _deformat(self: Self, string: str, /) -> QualRestrictor:
         """Infer formatting constraints that reproduce the supplied rendering."""
@@ -57,11 +57,22 @@ class Qual(NestedABC):
         self: Self, pre_f: str, post_f: str, dev_f: str, /
     ) -> str:
         """Render this value from normalized format fields."""
-        ans: str
-        ans = format(self.pre, pre_f)
-        ans += format(self.post, post_f)
-        ans += format(self.dev, dev_f)
-        return ans
+        dev: str
+        post: str
+        pre: str
+        pre = format(self.pre, pre_f)
+        post = format(self.post, post_f)
+        dev = format(self.dev, dev_f)
+
+        if (
+            pre
+            and pre[-1].isalpha()
+            and post.startswith("-")
+            and post[1:].isdigit()
+        ):
+            pre += "-"
+
+        return pre + post + dev
 
     @classmethod
     def _init_factories(cls: type[Self], /) -> dict[str, Any]:

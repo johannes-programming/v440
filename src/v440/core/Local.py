@@ -49,7 +49,7 @@ class Local(ListABC[int | str]):
         split: list[tuple[int, str, str]]
         if spec.strip("#^~.-_"):
             raise ValueError
-        parts = Cfg.cfg.patterns["local_splitter"].split(spec) + ["."]
+        parts = [*Cfg.cfg.patterns["local_splitter"].split(spec), "."]
         split = []
         for item_spec, separator in zip(parts[::2], parts[1::2]):
             literal_pattern = item_spec.lstrip("#")
