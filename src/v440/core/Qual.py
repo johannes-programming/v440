@@ -25,7 +25,7 @@ class Qual(NestedABC):
     _post: Post_
     _dev: Dev_
 
-    __slots__ = ("_pre", "_post", "_dev")
+    __slots__ = ("_dev", "_post", "_pre")
 
     def _cmp(self: Self, /) -> tuple[str, int, Post_, Dev_]:
         """Return the comparison key for this value."""
@@ -36,7 +36,7 @@ class Qual(NestedABC):
             ans = ("z", 0)
         else:
             ans = ("", 0)
-        return ans + (self.post, self.dev)
+        return (*ans, self.post, self.dev)
 
     def _deformat(self: Self, string: str, /) -> QualRestrictor:
         """Infer formatting constraints that reproduce the supplied rendering."""

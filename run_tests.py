@@ -6,12 +6,11 @@ __all__: list[str] = ["main", "run"]
 
 import sys
 import unittest
-from typing import Never
 
 
-def main() -> Never:
+def main() -> int:
     """Exit with the test-suite status."""
-    sys.exit(not run().wasSuccessful())
+    return int(not run().wasSuccessful())
 
 
 def run() -> unittest.TextTestResult:
@@ -26,4 +25,4 @@ def run() -> unittest.TextTestResult:
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
