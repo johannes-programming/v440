@@ -6,7 +6,7 @@ requires = [
 
 [project]
 name = "v440"
-version = "2.0.61"
+version = "2.0.62"
 description = "This project provides mutable version objects in accordance with PEP440."
 readme.content-type = "text/x-rst"
 readme.file = "README.rst"
