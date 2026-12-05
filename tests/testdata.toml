@@ -5240,6 +5240,14 @@ exceptiontype = ""
 solution = ""
 strings = []
 
+[deformatting.Version.problem-00000001]
+exceptiontype = ""
+solution = "aB#-"
+strings = [
+    "1a--1",
+    "1a1-2",
+]
+
 [deformatting.Version.reform-00000001]
 exceptiontype = ""
 solution = "r"
@@ -12941,6 +12949,7 @@ valid = true
 
 [examples.Version.1a--1.formatted]
 "" = "1a0.post1"
+"aB#-" = "1a--1"
 
 [examples.Version."1a0.post0"]
 valid = true
@@ -12960,6 +12969,12 @@ valid = true
 
 [examples.Version."1a0.post2".formatted]
 "aB#-##" = "1a--02"
+
+[examples.Version.1a1-2]
+valid = true
+
+[examples.Version.1a1-2.formatted]
+"aB#-" = "1a1-2"
 
 [examples.Version."1b0.post1"]
 valid = true
