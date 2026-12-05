@@ -4,5 +4,5 @@ __all__: list[str] = ["list_key"]
 
 
 def list_key(item: int | str, /) -> tuple[bool, int | str]:
-    """Return key for sorting int before str in Local."""
+    """Return key for sorting int after str in Local."""
     return isinstance(item, int), item
