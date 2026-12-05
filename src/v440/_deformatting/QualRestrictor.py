@@ -143,6 +143,7 @@ class QualInfo:
         base: list[str]
         fields: tuple[str, ...]
         present: list[tuple[int, str, str]]
+        row: QualRow
         rows: set[QualRow]
         fields = QualRow._fields
         present = [
@@ -154,6 +155,30 @@ class QualInfo:
         base = [Cfg.cfg.data["qual-restrictor"]["absent"]] * 5
 
         cls._visit_literal_rows(text, present, 0, 0, base, rows)
+        for row in tuple(rows):
+            if row.post != "-":
+                continue
+            if (
+                num_row.a == ""
+                and row.a.endswith("-")
+                and len(row.a) >= 2
+                and row.a[-2].isalpha()
+            ):
+                rows.add(row._replace(a=row.a[:-1]))
+            if (
+                num_row.b == ""
+                and row.b.endswith("-")
+                and len(row.b) >= 2
+                and row.b[-2].isalpha()
+            ):
+                rows.add(row._replace(b=row.b[:-1]))
+            if (
+                num_row.rc == ""
+                and row.rc.endswith("-")
+                and len(row.rc) >= 2
+                and row.rc[-2].isalpha()
+            ):
+                rows.add(row._replace(rc=row.rc[:-1]))
         return rows
 
     @classmethod
