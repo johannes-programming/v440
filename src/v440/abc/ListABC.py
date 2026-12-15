@@ -82,7 +82,7 @@ class ListABC(HoldList[Item], CoreABC):
         /,
         *value: Any,
     ) -> abc.Iterable[Item]:
-        "..."
+        """Normalize the supplied sequence items."""
 
     def _init_other(self: Self, other: abc.Iterable[Item] | None, /) -> None:
         """Initialize sequence data from an optional iterable."""

@@ -421,6 +421,7 @@ class QualRestrictor:
         )
 
     def union(self: Self, other: Self, /) -> Self:
+        """Combine these constraints with another compatible observation."""
         left_magnitude: int | None
         left_row: QualRow
         lit_rows: set[QualRow]

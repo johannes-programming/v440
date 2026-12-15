@@ -29,6 +29,7 @@ def setter(function: Function, /) -> Function:
 def setter_inside(
     self: Any, value: object, function: abc.Callable[..., None], /
 ) -> None:
+    """Apply a setter and restore the previous value on failure."""
     backup: str
     msg: str
     backup = str(self)

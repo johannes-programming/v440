@@ -38,12 +38,12 @@ class NestedABC(cmp3.CmpABC, CoreABC):
 
     @abstractmethod
     def _cmp(self: Self, /) -> Any:
-        "..."
+        """Return the comparison key for this value."""
 
     @classmethod
     @abstractmethod
     def _init_factories(cls: type[Self], /) -> dict[str, Any]:
-        "..."
+        """Return factories for the nested fields."""
 
     def _init_other(self: Self, other: Self | None, /) -> None:
         """Initialize nested fields from defaults or a compatible source object."""
@@ -57,4 +57,4 @@ class NestedABC(cmp3.CmpABC, CoreABC):
 
     @abstractmethod
     def _todict(self: Self, /) -> dict[str, Any]:
-        "..."
+        """Return the nested fields by public name."""

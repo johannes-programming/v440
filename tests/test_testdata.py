@@ -65,19 +65,21 @@ class Util(enum.Enum):
 
 
 class BaseTestType(ABC):
+    """Provide common machinery for type-based test data checks."""
+
     KEY0: ClassVar[str]
 
     @abstractmethod
     def go_type(
         self: Self, typename: str, cls: type[Any], /, **typedict: Any
     ) -> None:
-        "..."
+        """Run the configured checks for one target class."""
 
     @abstractmethod
     def subTest(
         self: Self, /, *, typename: str
     ) -> contextlib.AbstractContextManager[Any]:
-        "..."
+        """Return a subtest context for the named type."""
 
     def test_key0(self: Self, /) -> None:
         """Test under KEY0."""
@@ -348,6 +350,7 @@ class TestTypeExamples(unittest.TestCase, BaseTestType):
         valid: bool,
         **blobdict: Any,
     ) -> None:
+        """Dispatch one example to the appropriate validity checks."""
         if valid:
             self.go_example_valid(typename, cls, example, **blobdict)
         else:
@@ -516,6 +519,7 @@ class TestTypeExamples(unittest.TestCase, BaseTestType):
         /,
         **kwargs: Any,
     ) -> None:
+        """Verify rejection of unsupported format specifications."""
         obj: Any
         spec: str
         obj = cls(string=example)
@@ -534,6 +538,7 @@ class TestTypeExamples(unittest.TestCase, BaseTestType):
         /,
         **kwargs: Any,
     ) -> None:
+        """Run the additional checks for valid version examples."""
         if typename != "Version":
             return
         self.go_example_valid_version_format(example, **kwargs)

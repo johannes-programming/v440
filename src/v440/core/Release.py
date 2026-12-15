@@ -69,7 +69,7 @@ class Release(ListABC[int]):
         *,
         minlen: SupportsIndex | None = None,
     ) -> int:
-        "..."
+        """Return a sequence item while honoring the requested minimum length."""
 
     @overload
     def _getitem(
@@ -79,7 +79,7 @@ class Release(ListABC[int]):
         *,
         minlen: SupportsIndex | None = None,
     ) -> list[int]:
-        "..."
+        """Return sequence items while honoring the requested minimum length."""
 
     def _getitem(
         self: Self,

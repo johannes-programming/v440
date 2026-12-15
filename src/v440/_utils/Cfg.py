@@ -30,6 +30,7 @@ class Cfg(enum.Enum):
 
     @functools.cached_property
     def dev_forms(self: Self, /) -> frozenset[str]:
+        """Return the configured forms of the development qualifier."""
         after: str
         before: str
         forms: set[str]
@@ -56,6 +57,7 @@ class Cfg(enum.Enum):
 
     @functools.cached_property
     def local_trans(self: Self, /) -> dict[int, int]:
+        """Return the translation table for local literal constraints."""
         source_chars: str
         target_chars: str
         source_chars = string_.ascii_uppercase

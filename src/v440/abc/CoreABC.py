@@ -23,11 +23,11 @@ class CoreABC(Copyable):
 
     @abstractmethod
     def __bool__(self: Self, /) -> bool:
-        "Do bool(self)."
+        """Do bool(self)."""
 
     @abstractmethod
     def __eq__(self: Self, other: object, /) -> bool:
-        "Do self == other."
+        """Do self == other."""
 
     def __format__(self: Self, format_spec: object, /) -> str:
         """Render this object according to a v440 format specification."""
@@ -46,11 +46,11 @@ class CoreABC(Copyable):
 
     @abstractmethod
     def __ge__(self: Self, other: Self, /) -> bool:
-        "Do self >= other."
+        """Do self >= other."""
 
     @abstractmethod
     def __gt__(self: Self, other: Self, /) -> bool:
-        "Do self > other."
+        """Do self > other."""
 
     def __init__(
         self: Self, other: Self | None = None, /, **kwargs: Any
@@ -61,15 +61,15 @@ class CoreABC(Copyable):
 
     @abstractmethod
     def __le__(self: Self, other: Self, /) -> bool:
-        "Do self <= other."
+        """Do self <= other."""
 
     @abstractmethod
     def __lt__(self: Self, other: Self, /) -> bool:
-        "Do self < other."
+        """Do self < other."""
 
     @abstractmethod
     def __repr__(self: Self, /) -> str:
-        "Do repr(self)."
+        """Do repr(self)."""
 
     def __str__(self: Self, /) -> str:
         """Do str(self)."""
@@ -77,16 +77,16 @@ class CoreABC(Copyable):
 
     @abstractmethod
     def _deformat(self: Self, string: str, /) -> Any:
-        "..."
+        """Infer formatting constraints from the supplied rendering."""
 
     @classmethod
     @abstractmethod
     def _format_parse(cls: type[Self], spec: str, /) -> tuple[Any, ...]:
-        "..."
+        """Parse a format specification into normalized rendering fields."""
 
     @abstractmethod
     def _format_parsed(self: Self, /, *parsed: Any) -> object:
-        "..."
+        """Render this value from normalized format fields."""
 
     def _init_kwargs(self: Self, /, **kwargs: Any) -> None:
         """Apply constructor keyword overrides to public component attributes."""
@@ -97,11 +97,11 @@ class CoreABC(Copyable):
 
     @abstractmethod
     def _init_other(self: Self, other: Self | None, /) -> None:
-        "..."
+        """Initialize this object from an optional source object."""
 
     @abstractmethod
     def _string_fset(self: Self, value: str, /) -> None:
-        "..."
+        """Parse a string into normalized fields."""
 
     def copy(self: Self, /) -> Self:
         """Return an independent copy of this object."""
@@ -132,7 +132,7 @@ class CoreABC(Copyable):
     @property
     @abstractmethod
     def packaging(self: Self, /) -> Any:
-        "..."
+        """Return the packaging-compatible representation."""
 
     @property
     def string(self: Self, /) -> str:

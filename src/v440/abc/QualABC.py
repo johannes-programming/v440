@@ -24,7 +24,7 @@ class QualABC(NestedABC, Generic[Lit]):
 
     @abstractmethod
     def _cmp(self: Self, /) -> Any:
-        "..."
+        """Return the comparison key for this qualifier."""
 
     @classmethod
     def _init_factories(cls: type[Self], /) -> dict[str, Any]:
@@ -34,7 +34,7 @@ class QualABC(NestedABC, Generic[Lit]):
     @classmethod
     @abstractmethod
     def _lit_parse(cls: type[Self], value: str, /) -> Lit:
-        "..."
+        """Normalize the supplied qualifier literal."""
 
     def _string_fset(self: Self, value: str, /) -> None:
         """Parse a qualifier string into its normalized literal and number fields."""

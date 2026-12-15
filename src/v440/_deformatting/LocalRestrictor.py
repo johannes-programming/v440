@@ -59,6 +59,7 @@ class EvenAccumulation:
 
     @classmethod
     def by_item(cls: type[Self], item: str, /) -> Self:
+        """Infer formatting constraints from one observed item."""
         if item.strip(string_.digits):
             return cls(lit=LitAccumulation.by_item(item))
         if len(item) == 1:
